@@ -26,6 +26,13 @@
     <!-- Computer Support Services -->
 
     <url>
+        <loc>https://dunmowcomputerservices.com/computer-services/digital-checkup.html</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://dunmowcomputerservices.com/computer-services/computer-repairs.html</loc>
         <lastmod>2026-11-24</lastmod>
         <changefreq>monthly</changefreq>
