@@ -1147,6 +1147,10 @@ a {
   color: var(--text-light);
 }
 
+.feature-card p + p {
+  margin-top: 15px;
+}
+
 .feature-card > .btn {
   margin-top: 20px;
 }
