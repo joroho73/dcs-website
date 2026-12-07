@@ -11,10 +11,14 @@ import { initializeCarousel } from '/js/carousel.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
 
+    const path = window.location.pathname;
+    const business = path.startsWith('/business-services/') ||
+        path === '/ai-automation.html' || path === '/websites/index.html' || path === '/websites/';
+
     await Promise.all([
-        loadHeader(),
-        loadNavigation(),
-        loadFooter()
+        loadHeader(business),
+        loadNavigation(business),
+        loadFooter(business)
     ]);
 
     initializeNavigation();

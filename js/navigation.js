@@ -129,8 +129,8 @@ export function initializeNavigation() {
 }
 
 
-export function loadNavigation() {
-    return fetch('/includes/navigation.html')
+export function loadNavigation(business = false) {
+    return fetch(business ? '/includes/business-navigation.html' : '/includes/navigation.html')
         .then(response => response.text())
         .then(data => {
             document.getElementById('navigation').innerHTML = data;
