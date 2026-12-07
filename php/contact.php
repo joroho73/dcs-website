@@ -13,6 +13,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(false, 'Invalid request.');
 }
 
+$is_business = ($_POST['enquiry_type'] ?? '') === 'business';
+$company = trim($_POST['company'] ?? '');
+
+if ($is_business && $company === '') {
+    respond(false, 'Please enter your business name.');
+}
+
 $name = trim($_POST['name'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
@@ -28,11 +35,12 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 $to = 'dunmowcomputerservices@gmail.com';
-$subject = 'New DCS website enquiry';
+$subject = $is_business ? 'New DCS business enquiry' : 'New DCS website enquiry';
 
 $email_body =
 "New enquiry from the DCS website\n\n" .
 "Name: $name\n" .
+($is_business ? "Business: $company\n" : "") .
 "Email: $email\n" .
 "Phone: $phone\n" .
 "Service: $service\n\n" .

@@ -12,6 +12,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     initialiseAjaxForm({
+        formId: "businessContactForm",
+        statusId: "formStatus",
+        endpoint: "/php/contact.php",
+        submittingText: "Sending...",
+        successEvent: "business_enquiry_submit",
+        eventCategory: "business",
+        eventLabel: "Business Enquiry",
+        fallbackMessage:
+            "Sorry, something went wrong. Please call or email instead."
+    });
+
+    initialiseAjaxForm({
         formId: "review-form",
         statusId: "review-form-status",
         endpoint: "/php/review.php",

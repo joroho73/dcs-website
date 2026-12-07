@@ -91,77 +91,77 @@
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/index.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/small-business-it-support.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/microsoft-365.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/google-workspace.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/business-cyber-security.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/business-backup-cloud.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/business-technology-consultancy.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/business-process-automation.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/business-data-reporting.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/business-services/website-development.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://dunmowcomputerservices.com/websites/index.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -170,7 +170,7 @@
 
     <url>
         <loc>https://dunmowcomputerservices.com/ai-automation.html</loc>
-        <lastmod>2026-11-17</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -205,6 +205,20 @@
         <lastmod>2026-08-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
+    </url>
+
+    <url>
+        <loc>https://dunmowcomputerservices.com/business-services/about.html</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <url>
+        <loc>https://dunmowcomputerservices.com/business-services/contact.html</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
     </url>
 
 </urlset>
