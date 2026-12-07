@@ -289,11 +289,11 @@ a {
   display: flex;
   gap: 0;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .nav-menu > li {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 120px;
   display: flex;
 }
@@ -421,6 +421,10 @@ a {
 
   .has-submenu > .nav-link {
     padding-right: 20px;
+  }
+
+  .nav-menu > li > .nav-link {
+    white-space: nowrap;
   }
 }
 
