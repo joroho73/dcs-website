@@ -132,7 +132,16 @@
     <!-- Main Content -->
     <main class="main-content">
       <!-- PAGE INTRO -->
-      <section class="page-header">
+      <section class="page-header service-hero service-hero--photo service-hero--consumer service-hero--reviews">
+        <div class="service-hero-media" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 768px)" srcset="/images/headers/reviews-mobile.webp" width="960" height="1440">
+            <img src="/images/headers/reviews-desktop.webp"
+              srcset="/images/headers/reviews-desktop-1920.webp 1920w, /images/headers/reviews-desktop.webp 3200w"
+              sizes="(min-width: 2304px) 50vw, 1152px"
+              alt="" width="3200" height="2135" fetchpriority="high">
+          </picture>
+        </div>
         <div class="container">
           <h1>Customer Reviews</h1>
 

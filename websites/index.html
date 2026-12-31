@@ -81,7 +81,7 @@
     </script>
   </head>
 
-  <body>
+  <body data-no-appointment-booking>
     <!-- Header -->
     <div id="header"></div>
 
@@ -91,7 +91,16 @@
     <!-- Main Content -->
     <main class="main-content">
       <!-- Page Header -->
-      <section class="page-header">
+      <section class="page-header service-hero service-hero--business service-hero--photo service-hero--website-portfolio">
+        <div class="service-hero-media" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 768px)" srcset="/images/headers/website-portfolio-mobile.webp" width="960" height="1440">
+            <img src="/images/headers/website-portfolio-desktop.webp"
+              srcset="/images/headers/website-portfolio-desktop-1920.webp 1920w, /images/headers/website-portfolio-desktop.webp 3200w"
+              sizes="(min-width: 2304px) 50vw, 1152px"
+              alt="" width="3200" height="2133" fetchpriority="high">
+          </picture>
+        </div>
         <div class="container">
           <h1>Website Portfolio</h1>
 
@@ -99,15 +108,7 @@
             Examples of websites developed for local organisations and
             businesses.
           </p>
-          <div class="cta-buttons">
-            <a
-              href="/business-services/contact.html"
-              class="btn btn-primary track-cta"
-              data-location="website-portfolio-intro"
-            >
-              Get In Touch
-            </a>
-          </div>
+
         </div>
       </section>
 
@@ -201,14 +202,9 @@
           <p>
             Get in touch to discuss your requirements and the options available.
           </p>
+          <a class="btn btn-primary track-cta" data-location="website-portfolio-enquiry" href="/business-services/contact.html">Discuss your website</a>
 
-          <a
-            href="/business-services/contact.html"
-            class="btn btn-primary track-cta"
-            data-location="website-portfolio-cta"
-          >
-            Get In Touch
-          </a>
+
         </div>
       </section>
     </main>

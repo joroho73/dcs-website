@@ -8,6 +8,7 @@ import {
 } from '/js/navigation.js';
 import { loadFooter } from '/js/footer.js';
 import { initializeCarousel } from '/js/carousel.js';
+import { initializeAppointments } from '/js/appointments.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
 
@@ -17,7 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await Promise.all([
         loadHeader(business),
-        loadNavigation(business),
+        loadNavigation(),
         loadFooter(business)
     ]);
 
@@ -25,5 +26,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     setActiveNavigation();
     initializeStickyNavigation();
     initializeCarousel();
+    initializeAppointments();
     initializeAnalytics();
 });

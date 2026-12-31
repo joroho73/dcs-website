@@ -15,4 +15,5 @@ export function initializeAnalytics() {
     trackEvent('.track-email', 'email_click');
     trackEvent('.track-cta', 'cta_click');
     trackEvent('.track-review', 'review_click');
+    trackEvent('.track-booking', 'booking_click');
 }
