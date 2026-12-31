@@ -2149,6 +2149,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .page-header.service-hero .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
 .page-header.service-hero .btn-secondary:hover { background: var(--white); color: var(--primary); }
 .page-header.service-hero .ai-hero-note { color: #e3ecf8; margin-left: 0; }
+/* Page-specific stock photography, kept clear of the main text column. */
+.page-header.service-hero--photo { position: relative; overflow: hidden; isolation: isolate; background-image: none; }
+.service-hero--photo > .container { position: relative; z-index: 1; }
+.service-hero--photo > .container > * { max-width: 58%; }
+.service-hero-media { position: absolute; inset: 0 0 0 auto; width: 50%; }
+.service-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-position, 50% 50%); }
+.service-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--primary), rgba(19,35,63,.7) 18%, rgba(19,35,63,.08) 55%); }
+.service-hero--small-business-it-support { --hero-position: 62% 45%; }
+.service-hero--google-workspace { --hero-position: 52% 38%; }
+.service-hero--website-development { --hero-position: 50% 40%; }
+@media (max-width: 768px) {
+  .service-hero--photo > .container > * { max-width: 100%; }
+  .service-hero-media { width: 100%; }
+  .service-hero-media::after { background: rgba(19,35,63,.84); }
+}
 .availability-note { margin: 22px 0 0; max-width: 700px; font-size: .95rem; color: #e3ecf8; }
 .support-promise { list-style: none; padding: 0; margin: 22px 0 26px; max-width: 710px; }
 .support-promise li { position: relative; padding-left: 25px; margin: 8px 0; font-size: 1.08rem; line-height: 1.45; }
