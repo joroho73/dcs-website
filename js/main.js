@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await Promise.all([
         loadHeader(business),
-        loadNavigation(business),
+        loadNavigation(),
         loadFooter(business)
     ]);
 

@@ -68,6 +68,13 @@ export function initializeNavigation() {
             setSubmenuState(item, !isOpen);
         });
 
+        // Keyboard users can discover the submenu without pointer hover.
+        item.addEventListener('focusin', function (event) {
+            if (event.target === toggle) return;
+            closeSubmenus(item);
+            setSubmenuState(item, true);
+        });
+
         // Desktop hover behaviour
         item.addEventListener('mouseenter', function () {
             if (desktopHover.matches) {
@@ -129,9 +136,12 @@ export function initializeNavigation() {
 }
 
 
-export function loadNavigation(business = false) {
-    return fetch(business ? '/includes/business-navigation.html' : '/includes/navigation.html')
-        .then(response => response.text())
+export function loadNavigation() {
+    return fetch('/includes/navigation.html')
+        .then(response => {
+            if (!response.ok) throw new Error(`Could not load navigation: ${response.status}`);
+            return response.text();
+        })
         .then(data => {
             document.getElementById('navigation').innerHTML = data;
         });
@@ -139,12 +149,11 @@ export function loadNavigation(business = false) {
 
 
 export function setActiveNavigation() {
-    const currentPage = window.location.pathname === '/'
-        ? '/index.html'
-        : window.location.pathname;
+    const normalize = path => path.endsWith('/') ? `${path}index.html` : path;
+    const currentPage = normalize(window.location.pathname);
 
     document.querySelectorAll('.nav-link').forEach(link => {
-        const isActive = link.pathname === currentPage;
+        const isActive = normalize(link.pathname) === currentPage;
 
         link.classList.toggle('active', isActive);
         link.removeAttribute('aria-current');
@@ -166,6 +175,19 @@ export function setActiveNavigation() {
             }
         }
     });
+
+    // Supporting pages remain in the business section even without menu entries.
+    if (currentPage.startsWith('/business-services/') &&
+        !['/business-services/about.html', '/business-services/contact.html'].includes(currentPage)) {
+        document.querySelector('.nav-menu > .has-submenu > a[href="/business-services/index.html"]')?.classList.add('active');
+    }
+    const aliases = {
+        '/business-services/about.html': '/about.html',
+        '/business-services/contact.html': '/contact.html'
+    };
+    if (aliases[currentPage]) {
+        document.querySelector(`.nav-link[href="${aliases[currentPage]}"]`)?.classList.add('active');
+    }
 }
 
 
@@ -175,13 +197,17 @@ export function initializeStickyNavigation() {
 
     if (!header || !navigation) return;
 
-    const navOffset = navigation.offsetTop;
     const navbar = navigation.querySelector('.navbar');
+    if (!navbar) return;
 
     function handleScroll() {
+        // Header height stays stable when the fixed-nav body padding changes.
+        // Reading navigation.offsetTop after affixing would return zero.
+        const navOffset = header.offsetHeight;
         if (window.scrollY >= navOffset) {
             navigation.classList.add('nav-fixed');
             document.body.classList.add('nav-is-fixed');
+            document.body.style.setProperty('--navigation-height', `${navbar.offsetHeight}px`);
             navbar.classList.add('scrolled');
         } else {
             navigation.classList.remove('nav-fixed');
@@ -191,5 +217,6 @@ export function initializeStickyNavigation() {
     }
 
     window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
     handleScroll();
 }

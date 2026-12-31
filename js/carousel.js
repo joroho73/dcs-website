@@ -4,69 +4,53 @@ export function initializeCarousel() {
     const dots = document.querySelectorAll('.carousel-dot');
     const prevBtn = document.querySelector('.carousel-prev');
     const nextBtn = document.querySelector('.carousel-next');
-
+    const pauseBtn = document.querySelector('.carousel-toggle');
     if (!carousel || slides.length === 0) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let currentSlide = 0;
     let autoplayInterval;
+    let paused = reducedMotion.matches;
+    let hovered = false;
+    let focused = false;
 
     function showSlide(n) {
-        slides.forEach(slide => slide.classList.remove('active'));
-        dots.forEach(dot => dot.classList.remove('active'));
-
-        slides[n].classList.add('active');
-
-        if (dots[n]) {
-            dots[n].classList.add('active');
-        }
-
+        slides.forEach((slide, index) => {
+            const active = index === n;
+            slide.classList.toggle('active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+            slide.inert = !active;
+        });
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === n);
+            dot.setAttribute('aria-pressed', String(index === n));
+        });
         currentSlide = n;
     }
-
-    function nextSlide() {
-        showSlide((currentSlide + 1) % slides.length);
-    }
-
-    function prevSlide() {
-        showSlide((currentSlide - 1 + slides.length) % slides.length);
-    }
-
-    function startAutoplay() {
+    function updateAutoplay() {
         clearInterval(autoplayInterval);
-        autoplayInterval = setInterval(nextSlide, 6000);
+        if (!paused && !hovered && !focused && !document.hidden && slides.length > 1) {
+            autoplayInterval = setInterval(() => showSlide((currentSlide + 1) % slides.length), 9000);
+        }
+        if (pauseBtn) {
+            pauseBtn.textContent = paused ? 'Play' : 'Pause';
+            pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+        }
     }
-
-    function resetAutoplay() {
-        startAutoplay();
-    }
-
-    if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-            prevSlide();
-            resetAutoplay();
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-            nextSlide();
-            resetAutoplay();
-        });
-    }
-
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', function () {
-            showSlide(index);
-            resetAutoplay();
-        });
+    function move(n) { showSlide(n); updateAutoplay(); }
+    prevBtn?.addEventListener('click', () => move((currentSlide - 1 + slides.length) % slides.length));
+    nextBtn?.addEventListener('click', () => move((currentSlide + 1) % slides.length));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => move(index)));
+    pauseBtn?.addEventListener('click', () => { paused = !paused; updateAutoplay(); });
+    carousel.addEventListener('mouseenter', () => { hovered = true; updateAutoplay(); });
+    carousel.addEventListener('mouseleave', () => { hovered = false; updateAutoplay(); });
+    carousel.addEventListener('focusin', () => { focused = true; updateAutoplay(); });
+    carousel.addEventListener('focusout', event => {
+        focused = carousel.contains(event.relatedTarget);
+        updateAutoplay();
     });
-
-    carousel.addEventListener('mouseenter', function () {
-        clearInterval(autoplayInterval);
-    });
-
-    carousel.addEventListener('mouseleave', startAutoplay);
-
+    reducedMotion.addEventListener('change', event => { paused = event.matches; updateAutoplay(); });
+    document.addEventListener('visibilitychange', updateAutoplay);
     showSlide(0);
-    startAutoplay();
+    updateAutoplay();
 }
