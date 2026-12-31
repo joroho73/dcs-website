@@ -84,7 +84,13 @@
       <!-- Page Header -->
       <section class="page-header service-hero service-hero--business service-hero--photo service-hero--business-cyber-security">
         <div class="service-hero-media" aria-hidden="true">
-          <img src="/images/headers/business-cyber-security.webp" alt="" width="1000" height="563" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 768px)" srcset="/images/headers/business-cyber-security-mobile.webp" width="960" height="1440">
+            <img src="/images/headers/business-cyber-security-desktop.webp"
+              srcset="/images/headers/business-cyber-security-desktop-1920.webp 1920w, /images/headers/business-cyber-security-desktop.webp 3200w"
+              sizes="(min-width: 2304px) 50vw, 1152px"
+              alt="" width="3200" height="2133" fetchpriority="high">
+          </picture>
         </div>
         <div class="container">
           <h1>Business Cyber Security</h1>

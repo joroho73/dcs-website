@@ -84,7 +84,13 @@
       <!-- Page Header -->
       <section class="page-header service-hero service-hero--business service-hero--photo service-hero--business-process-automation">
         <div class="service-hero-media" aria-hidden="true">
-          <img src="/images/headers/business-process-automation.webp" alt="" width="1000" height="667" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 768px)" srcset="/images/headers/business-process-automation-mobile.webp" width="960" height="1440">
+            <img src="/images/headers/business-process-automation-desktop.webp"
+              srcset="/images/headers/business-process-automation-desktop-1920.webp 1920w, /images/headers/business-process-automation-desktop.webp 3200w"
+              sizes="(min-width: 2304px) 50vw, 1152px"
+              alt="" width="3200" height="2133" fetchpriority="high">
+          </picture>
         </div>
         <div class="container">
           <h1>Business Process Automation</h1>

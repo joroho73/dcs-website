@@ -2154,11 +2154,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .service-hero--photo > .container { position: relative; z-index: 1; }
 .service-hero--photo > .container > * { max-width: 58%; }
 .service-hero-media { position: absolute; inset: 0 0 0 auto; width: 50%; }
+.service-hero-media picture { display: block; width: 100%; height: 100%; }
 .service-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-position, 50% 50%); }
 .service-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--primary), rgba(19,35,63,.7) 18%, rgba(19,35,63,.08) 55%); }
-.service-hero--small-business-it-support { --hero-position: 62% 45%; }
-.service-hero--google-workspace { --hero-position: 52% 38%; }
-.service-hero--website-development { --hero-position: 50% 40%; }
+.service-hero--small-business-it-support { --hero-position: 65% 48%; }
+.service-hero--microsoft-365 { --hero-position: 55% 55%; }
+.service-hero--google-workspace { --hero-position: 50% 50%; }
+.service-hero--business-cyber-security { --hero-position: 65% 50%; }
+.service-hero--business-backup-cloud { --hero-position: 62% 48%; }
+.service-hero--business-technology-consultancy { --hero-position: 55% 45%; }
+.service-hero--business-process-automation { --hero-position: 50% 55%; }
+.service-hero--business-data-reporting { --hero-position: 50% 50%; }
+.service-hero--website-development { --hero-position: 50% 50%; }
+.service-hero--website-portfolio { --hero-position: 70% 50%; }
 @media (max-width: 768px) {
   .service-hero--photo > .container > * { max-width: 100%; }
   .service-hero-media { width: 100%; }

@@ -84,7 +84,13 @@
       <!-- Page Header -->
       <section class="page-header service-hero service-hero--business service-hero--photo service-hero--business-data-reporting">
         <div class="service-hero-media" aria-hidden="true">
-          <img src="/images/headers/business-data-reporting.webp" alt="" width="1000" height="662" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 768px)" srcset="/images/headers/business-data-reporting-mobile.webp" width="960" height="1440">
+            <img src="/images/headers/business-data-reporting-desktop.webp"
+              srcset="/images/headers/business-data-reporting-desktop-1920.webp 1920w, /images/headers/business-data-reporting-desktop.webp 3200w"
+              sizes="(min-width: 2304px) 50vw, 1152px"
+              alt="" width="3200" height="2134" fetchpriority="high">
+          </picture>
         </div>
         <div class="container">
           <h1>Business Data &amp; Reporting</h1>

@@ -93,7 +93,13 @@
       <!-- Page Header -->
       <section class="page-header service-hero service-hero--business service-hero--photo service-hero--website-portfolio">
         <div class="service-hero-media" aria-hidden="true">
-          <img src="/images/headers/website-portfolio.webp" alt="" width="1800" height="1200" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 768px)" srcset="/images/headers/website-portfolio-mobile.webp" width="960" height="1440">
+            <img src="/images/headers/website-portfolio-desktop.webp"
+              srcset="/images/headers/website-portfolio-desktop-1920.webp 1920w, /images/headers/website-portfolio-desktop.webp 3200w"
+              sizes="(min-width: 2304px) 50vw, 1152px"
+              alt="" width="3200" height="2133" fetchpriority="high">
+          </picture>
         </div>
         <div class="container">
           <h1>Website Portfolio</h1>
