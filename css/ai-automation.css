@@ -242,3 +242,14 @@
     width: 100%;
   }
 }
+
+/* Preserve the image-backed hero: the earlier background shorthand cleared it. */
+.ai-automation-page .ai-hero.service-hero--automation {
+  background-color: var(--primary);
+  background-image: linear-gradient(90deg, rgba(19,35,63,.97) 5%, rgba(19,35,63,.85) 45%, rgba(19,35,63,.30)), url('/images/hero/ai-automation.png');
+  background-size: cover;
+  background-position: center, right center;
+}
+.ai-automation-page .ai-hero.service-hero--automation h1,
+.ai-automation-page .ai-hero.service-hero--automation .page-intro-text { margin-left: 0; margin-right: 0; }
+.ai-automation-page .ai-hero.service-hero--automation .ai-eyebrow { text-align: left; }

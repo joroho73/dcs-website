@@ -11,7 +11,6 @@ export function initializeCarousel() {
     let currentSlide = 0;
     let autoplayInterval;
     let paused = reducedMotion.matches;
-    let hovered = false;
     let focused = false;
 
     function showSlide(n) {
@@ -29,8 +28,8 @@ export function initializeCarousel() {
     }
     function updateAutoplay() {
         clearInterval(autoplayInterval);
-        if (!paused && !hovered && !focused && !document.hidden && slides.length > 1) {
-            autoplayInterval = setInterval(() => showSlide((currentSlide + 1) % slides.length), 9000);
+        if (!paused && !focused && !document.hidden && slides.length > 1) {
+            autoplayInterval = setInterval(() => showSlide((currentSlide + 1) % slides.length), 7000);
         }
         if (pauseBtn) {
             pauseBtn.textContent = paused ? 'Play' : 'Pause';
@@ -42,8 +41,8 @@ export function initializeCarousel() {
     nextBtn?.addEventListener('click', () => move((currentSlide + 1) % slides.length));
     dots.forEach((dot, index) => dot.addEventListener('click', () => move(index)));
     pauseBtn?.addEventListener('click', () => { paused = !paused; updateAutoplay(); });
-    carousel.addEventListener('mouseenter', () => { hovered = true; updateAutoplay(); });
-    carousel.addEventListener('mouseleave', () => { hovered = false; updateAutoplay(); });
+    // A pointer resting over this large area must not silently stop playback.
+    // Focused slide links still pause it so keyboard users aren't moved away.
     carousel.addEventListener('focusin', () => { focused = true; updateAutoplay(); });
     carousel.addEventListener('focusout', event => {
         focused = carousel.contains(event.relatedTarget);

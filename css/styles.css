@@ -2236,3 +2236,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .header-container .header-booking { order: 3; width: 100%; justify-content: center; }
   .support-home-hero .hero-slide { padding: 0; }
 }
+
+/* Review refinements: clear secondary actions, service bands and booking popup. */
+.computer-home-intro { text-align: center; background: var(--white); }
+.computer-home-intro p { max-width: 800px; margin-left: auto; margin-right: auto; }
+.support-home-intro { background: var(--soft-blue-bg); }
+.support-person a.btn, .secondary-service-links a.btn { color: var(--white); text-decoration: none; }
+.support-person a.btn:hover, .secondary-service-links a.btn:hover { color: var(--white); }
+.website-service-band h2:first-child { margin-top: 0; }
+.appointment-dialog { width: min(1000px, calc(100vw - 32px)); height: min(850px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); padding: 20px; margin: auto; border: 0; border-radius: 12px; color: var(--primary); background: var(--white); box-shadow: var(--shadow-lg); }
+.appointment-dialog[open] { display: flex; flex-direction: column; }
+.appointment-dialog::backdrop { background: rgba(10, 22, 40, .72); }
+.appointment-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.appointment-dialog h2 { font-size: 1.3rem; margin: 0; }
+.appointment-dialog button { padding: 10px 14px; background: var(--primary); color: var(--white); border: 0; border-radius: 6px; cursor: pointer; font: inherit; }
+.appointment-fallback { font-size: .9rem; margin: 12px 0; }
+.appointment-fallback a { color: #174db5; }
+.appointment-dialog iframe { border: 0; width: 100%; flex: 1; min-height: 0; background: var(--white); }
+@media (max-width: 600px) {
+  .appointment-dialog { padding: 12px; width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
+}
