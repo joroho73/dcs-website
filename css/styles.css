@@ -2167,10 +2167,34 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .service-hero--business-data-reporting { --hero-position: 50% 50%; }
 .service-hero--website-development { --hero-position: 50% 50%; }
 .service-hero--website-portfolio { --hero-position: 70% 50%; }
+/* Extend the photo headers to home-user services without changing their copy or CTAs. */
+.page-header.service-hero--consumer > .container > :is(h1, p, .cta-buttons) { max-width: 58%; }
+.page-header.service-hero--consumer > .container > p { color: var(--white); }
+.service-hero--digital-checkup { --hero-position: 57% 55%; }
+.service-hero--computer-repairs { --hero-position: 50% 60%; }
+.service-hero--computer-upgrades { --hero-position: 50% 50%; }
+.service-hero--new-computer-setup { --hero-position: 60% 55%; }
+.service-hero--wifi-networking { --hero-position: 55% 60%; }
+.service-hero--printer-support { --hero-position: 50% 50%; }
+.service-hero--virus-scam-removal { --hero-position: 67% 45%; }
+.service-hero--data-backup-transfer { --hero-position: 60% 50%; }
+.service-hero--email-software-support { --hero-position: 50% 50%; }
+.service-hero--reviews .service-hero-media img { object-fit: contain; }
+.service-hero--about > .container { min-height: 260px; }
+.service-hero--about .service-hero-media {
+  inset: 20px max(20px, calc((100% - 1200px) / 2)) 0 auto;
+  width: min(38%, 440px);
+}
+.service-hero--about .service-hero-media img { object-fit: contain; object-position: center bottom; }
+.service-hero--about .service-hero-media::after { display: none; }
 @media (max-width: 768px) {
   .service-hero--photo > .container > * { max-width: 100%; }
   .service-hero-media { width: 100%; }
   .service-hero-media::after { background: rgba(19,35,63,.84); }
+  .page-header.service-hero--consumer > .container > :is(h1, p, .cta-buttons) { max-width: 100%; }
+  .page-header.service-hero--about { display: flex; flex-direction: column; padding-bottom: 0; }
+  .service-hero--about > .container { order: 0; min-height: 0; }
+  .service-hero--about .service-hero-media { position: relative; inset: auto; order: 1; width: min(80%, 280px); height: 260px; margin: 24px auto 0; }
 }
 .availability-note { margin: 22px 0 0; max-width: 700px; font-size: .95rem; color: #e3ecf8; }
 .support-promise { list-style: none; padding: 0; margin: 22px 0 26px; max-width: 710px; }
